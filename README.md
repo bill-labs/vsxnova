@@ -30,5 +30,4 @@
  |                                      |
  `--------------------------------------'
 ```
-
-https://github.com/bill-labs/vsxnova
+https://vsxnova.one-one.info/
