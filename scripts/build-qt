@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+source scripts/build-env
+go mod download all
+
+cmake_args=(-S qt -B .cache/qt-build -DVSXNOVA_OUTPUT="$PWD/.cache" -DCMAKE_BUILD_TYPE=Release '-DCMAKE_MAP_IMPORTED_CONFIG_RELEASE=Release;RelWithDebInfo;')
+cmake "${cmake_args[@]}" || cmake "${cmake_args[@]}"
+case "$(go env GOOS)" in
+    windows)
+        output=$(cygpath -am "$PWD/.cache")
+        CGO_ENABLED=1 go build -p=2 -trimpath -tags=msxqt -buildmode=c-shared \
+            -ldflags "-extldflags '-Xlinker --out-implib -Xlinker \"$output/libvsxnova-qt.dll.a\"'" \
+            -o .cache/libvsxnova-qt.dll ./cmd/vsxnova
+        ;;
+    darwin)
+        CGO_ENABLED=1 go build -p=2 -trimpath -tags=msxqt -buildmode=c-shared \
+            -ldflags '-extldflags -Wl,-install_name,@rpath/libvsxnova-qt.dylib' \
+            -o .cache/libvsxnova-qt.dylib ./cmd/vsxnova
+        ;;
+    *)
+        CGO_ENABLED=1 go build -p=2 -trimpath -tags=msxqt -buildmode=c-shared \
+            -o .cache/libvsxnova-qt.so ./cmd/vsxnova
+        ;;
+esac
+cmake --build .cache/qt-build --parallel 2
+case "$(go env GOOS)" in
+    windows) printf '%s\n' "$PWD/.cache/vsxnova-qt.exe" ;;
+    darwin) printf '%s\n' "$PWD/.cache/VSXNova.app" ;;
+    *) printf '%s\n' "$PWD/.cache/vsxnova-qt" ;;
+esac

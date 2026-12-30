@@ -1,0 +1,34 @@
+ГОДИННИК І ЧАСОВИЙ ПОЯС
+  -rtc, --rtc       читати годинник MSX
+      Типово годинник хоста.
+  -u, --utc, --universal
+      Вивести час в UTC.
+  --tz ЗОНА, --zone ЗОНА, --timezone ЗОНА
+      Ім’я IANA, UTC/GMT/Z, universal
+      або зсув (+03, +0330, +03:30).
+      local і system означають пояс MSX.
+
+  ДАТА: Р, Р-М, Р-М-Д, М.Р, Д.М.Р
+  g:, j:, r:  календар цієї дати
+  bc:, ad:    ера цієї дати
+  easter:Р    Великдень указаного року
+  day:1       1 січня 1 року н.е.
+  Приклад: j:bc:0753-04-21
+  ЗСУВ: +1y2m10d, -3w або 100d
+      один знак на весь зсув.
+      d - дні, w - тижні, m - місяці,
+      y - роки. Від заданої дати або
+      від сьогодні.
+
+  --in КАЛЕНДАР    Календар вводу
+  --as КАЛЕНДАР    Календар виводу
+      g/gregorian (типовий для вводу),
+      j/julian, r/revised/revised-julian
+  --tradition ІМ'Я   свята й Великдень
+      none, western/west,
+      orthodox/eastern/east,
+      orthodox-revised/orthodox-new/
+      eastern-new/new-calendar, both/all
+  Для easter: виберіть одну традицію, якщо задано both або none.
+
+  -h, --help         ця довідка

@@ -1,0 +1,6 @@
+MIDI host: the device-free MIDI binding used by MSXBox
+Copyright (C) 2026 The MSXBox Project.
+
+This software is distributed under the GNU General Public License version 3
+or, at your option, any later version. See COPYING for the complete terms.
+Microlib (native/microlib) and FluidSynth keep their notices; see NOTICE.md.

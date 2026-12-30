@@ -1,0 +1,48 @@
+CLOCK AND ZONE
+  -rtc, --rtc      read the MSX clock
+      The host clock is the default.
+  --tz ZONE, --zone ZONE, --timezone ZONE
+      IANA name, UTC/GMT/Z, universal
+      or an offset (+03, +0330, +03:30).
+      local and system use the MSX zone.
+      Default: MSX zone.
+  -u, --utc, --universal
+      Use UTC, even with --tz.
+
+DATES AND SHIFTS
+  Date: Y, Y-M, Y-M-D, M.Y, D.M.Y.
+  g:, j:, r:  calendar of this date
+  bc:, ad:    era (ad: by default)
+  easter:Y    Easter in year Y
+  day:1       1 January AD 1
+  Example: j:bc:0753-04-21
+      Full names are accepted too,
+      e.g. julian:2026-01-01. Calendar
+      and era prefixes may be swapped.
+  Shift: +10d, -3w, +1y2m10d, 100d.
+      d days, w weeks, m months, y years.
+      One sign applies to the whole shift.
+      Units can repeat or change order.
+      From the given date or today.
+      A partial date uses the first day
+      of the given year or month.
+
+CALENDARS AND TRADITIONS
+  --in CALENDAR     input calendar
+  --as CALENDAR     output calendar
+      g/gregorian, j/julian,
+      r/revised/revised-julian
+      Input defaults to Gregorian.
+      Output uses the input calendar.
+      Date prefixes override --in.
+  --tradition NAME  holidays and Easter
+      western/west, orthodox/eastern/east,
+      orthodox-revised/orthodox-new/
+      eastern-new/new-calendar,
+      both/all, none
+      Revised changes fixed Orthodox
+      holidays, with the same Easter rule.
+      If both or none is selected, choose
+      one tradition for easter:.
+
+  -h, --help        show this help

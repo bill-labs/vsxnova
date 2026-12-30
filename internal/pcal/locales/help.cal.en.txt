@@ -1,0 +1,50 @@
+CAL - calendar and date calculations
+
+CAL                 today
+CAL -m              current month
+CAL 2026            all of 2026
+CAL 2026-11         November 2026
+CAL 2026-11-05      day card
+CAL +10d            ten days from today
+CAL -m 2026-11-05
+  Month containing the given date.
+CAL 2026-11-05 2027-01-01
+  Difference between the dates.
+
+CALENDAR VIEWS
+  -d, --day       day card
+  -a, --astro     day card with astronomy
+  -z, --zodiac    day card with zodiac
+  -m, --month     one month
+  -t, --three     month and neighbors
+  -y, --year      full year
+
+  The day card uses astronomy when
+  LATITUDE, LONGITUDE and the date
+  allow it. Otherwise it shows zodiac.
+  With -a, missing fields show N/A.
+  Enter coordinates in decimal degrees,
+  positive north and east, negative
+  south and west. Event times use the
+  chosen zone. Give a full date for a
+  day card, or omit it for today.
+
+MONTH RANGES
+  --months N
+      N months from the given month,
+      inclusive (1–24).
+  --months-before N, --months-after N
+      N before or after the given month
+      (0–24). Includes that month.
+      Combine these two with each other.
+      Use them separately from --months.
+
+GRID OPTIONS
+  For a month, range, year or span report.
+  Example: CAL -m --vertical.
+  --vertical       weekdays as rows
+  --week-numbers   ISO week numbers
+      Based on the Monday in each row.
+  --day-of-year    day of year in each cell
+  --week-start mon|sun
+      Also monday, sunday, 1=mon, 0/7=sun.

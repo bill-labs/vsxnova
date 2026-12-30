@@ -1,0 +1,52 @@
+{
+  "schema": 3,
+  "family": "Astra6x8",
+  "license": "Unlicense",
+  "provenance": "User-provided AI-generated bitmaps, dedicated to the public domain on 2026-11-07",
+  "generator": "scripts/generate-msx-font",
+  "source_files": [
+    {
+      "file": "astra/astra6x8-int.fnt",
+      "size": 2048,
+      "sha256": "aa53fda366789c2ea35643d5cef34f22c9699587d5ae9acd6407eb64e4614337"
+    },
+    {
+      "file": "astra/astra6x8-koi8ru.fnt",
+      "size": 2048,
+      "sha256": "406557178668134e560cf5c83bf1a579501a1df321844421d9f09044acdd5be9"
+    }
+  ],
+  "fonts": [
+    {
+      "file": "international.bin",
+      "size": 2048,
+      "sha256": "aa53fda366789c2ea35643d5cef34f22c9699587d5ae9acd6407eb64e4614337",
+      "encoding": "MSX International"
+    },
+    {
+      "file": "russian.bin",
+      "size": 2048,
+      "sha256": "1b888b5179d57240e876516030612cad8c0bdf2c9ee6ed1f3c7c492e8a4df963",
+      "encoding": "MSX Astra Cyrillic"
+    },
+    {
+      "file": "western.bin",
+      "size": 2048,
+      "sha256": "dc254dd410d186dec280a977fe8284bdd91dd48cd6e7aae8c2b2e1d5ed85d4f5",
+      "encoding": "MSX International Western"
+    }
+  ],
+  "russian_replacements_from_international": [
+    {
+      "target": "A0",
+      "source": "FF",
+      "unicode": "U+042A"
+    }
+  ],
+  "western_extension": {
+    "file": "western-extension.json",
+    "sha256": "1fc18aa6e6689cdc68f92b01b81c7daeb211bb2d8794339599d93192c56be348",
+    "count": 25
+  },
+  "unmapped": "FF reserved for cursor scratch; unsupported Unicode remains explicit"
+}

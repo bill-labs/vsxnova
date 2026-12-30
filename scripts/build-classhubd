@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+source scripts/go-env
+
+out="$PWD/.cache/classhubd"
+CGO_ENABLED=0 go build -p=2 -trimpath -o "$out" ./cmd/classhubd
+printf '%s\n' "$out"

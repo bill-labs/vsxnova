@@ -1,0 +1,99 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+source scripts/go-env
+work=$(mktemp -d "$TMPDIR/localization.XXXXXXXX")
+lupdate=${LUPDATE:-lupdate-qt6}
+mapfile -t qml < <(find qt -maxdepth 1 -type f -name '*.qml' -print | sort)
+"$lupdate" -locations none qt/main.cpp "${qml[@]}" -ts "$work/active.ts"
+go run ./tools/l10n > "$work/go.json"
+python3 - "$work" <<'PY'
+import collections
+import json
+from pathlib import Path
+import re
+import sys
+import xml.etree.ElementTree as ET
+
+work = Path(sys.argv[1])
+languages = ("be", "de", "fr", "it", "ru", "uk")
+qt_arguments = re.compile(r"%(?:L?[1-9][0-9]?|L?n)")
+qt_globs = re.compile(r"\*\.[a-zA-Z0-9]+")
+go_arguments = re.compile(r"%(?:\[[0-9]+\])?[-+.#0-9*\[\]]*[a-zA-Z%]")
+go_command_literals = re.compile(
+    r"(?<![\w-])--[a-z][a-z0-9-]*"
+    r"|\b[a-z][a-z0-9-]*=(?:[A-Z0-9:/.]+|on|off|yes|no|files|native|builtin"
+    r"|folder|image|empty|serial|value)\b"
+    r"|%(?:_[A-Z]+|PUSHD)%"
+)
+named_arguments = re.compile(r"\{[a-zA-Z][a-zA-Z0-9_]*\}")
+hardware_names = {
+    "Darky Jr. (AY-3-8910)",
+    "Graphics9000 (V9990)",
+    "Konami SCC+ (SD Snatcher)",
+    "Konami SCC+ (Snatcher)",
+    "Musical Memory Mapper (SN76489AN)",
+}
+
+def qt_messages(path):
+    return {
+        (context.findtext("name"), item.findtext("source"), item.findtext("comment", ""),
+         item.get("numerus", "no")): item.find("translation")
+        for context in ET.parse(path).getroot().findall("context")
+        for item in context.findall("message")
+    }
+
+active = set(qt_messages(work / "active.ts"))
+go_sources = set(json.loads((work / "go.json").read_text()))
+calendar = Path("internal/pcal/locales")
+calendar_sources = json.loads((calendar / "en.json").read_text())
+# Day numbers add an ordinal ending in languages whose date phrasing needs it.
+calendar_optional_args = {"pcal.dayCount.after": {"{ord}"}}
+errors = []
+for lang in languages:
+    qt = qt_messages(Path("qt/i18n") / f"vsxnova_{lang}.ts")
+    for key in sorted(active - qt.keys()):
+        errors.append((lang, "missing Qt key", key[:2]))
+    for key, item in qt.items():
+        if item is None or item.get("type") in ("unfinished", "obsolete", "vanished"):
+            errors.append((lang, "unfinished Qt key", key[:2]))
+            continue
+        plural = item.findall("numerusform")
+        forms = [form.text for form in plural] if plural else [item.text]
+        source = key[1]
+        expected = collections.Counter(qt_arguments.findall(source))
+        globs = collections.Counter(qt_globs.findall(source))
+        for form in forms:
+            if not form or collections.Counter(qt_arguments.findall(form)) != expected:
+                errors.append((lang, "empty or incompatible Qt translation", key[:2]))
+                continue
+            if collections.Counter(qt_globs.findall(form)) != globs:
+                errors.append((lang, "changed Qt filename filter", key[:2]))
+            if key[0] == "MachineFields" and source in hardware_names and form != source:
+                errors.append((lang, "changed Qt hardware name", key[:2]))
+    go = json.loads((Path("internal/localize/locales") / f"{lang}.json").read_text())
+    for source in sorted(go_sources - go.keys()):
+        errors.append((lang, "missing Go key", source))
+    for source, translation in go.items():
+        if not translation or go_arguments.findall(translation) != go_arguments.findall(source):
+            errors.append((lang, "empty or incompatible Go translation", source))
+            continue
+        missing_literals = set(go_command_literals.findall(source)) - set(go_command_literals.findall(translation))
+        if missing_literals:
+            errors.append((lang, "missing Go command syntax", (source, sorted(missing_literals))))
+    dates = json.loads((calendar / f"{lang}.json").read_text())
+    for key, source in calendar_sources.items():
+        value = dates.get(key)
+        optional = calendar_optional_args.get(key, set())
+        arguments = sorted(arg for arg in named_arguments.findall(value or "") if arg not in optional)
+        if not value or arguments != sorted(named_arguments.findall(source)):
+            errors.append((lang, "empty or incompatible calendar translation", key))
+    for help_name in ("cal", "date", "common"):
+        if not (calendar / f"help.{help_name}.{lang}.txt").is_file():
+            errors.append((lang, "missing calendar help", help_name))
+    print(f"{lang}: {len(active)} active Qt keys, {len(go_sources)} Go messages, {len(calendar_sources)} calendar keys")
+for locale, status, source in errors:
+    print(f"{locale}: {status}: {source!r}", file=sys.stderr)
+if errors:
+    sys.exit(1)
+PY

@@ -1,0 +1,49 @@
+CAL - Kalender und Datumsberechnung
+
+CAL                 heute
+CAL -m              aktueller Monat
+CAL 2026            ganzes Jahr 2026
+CAL 2026-11         November 2026
+CAL 2026-11-05      Tagesübersicht
+CAL +10d            in zehn Tagen
+CAL -m 2026-11-05   Monat des Datums
+CAL 2026-11-05 2027-01-01
+  Abstand zwischen den beiden Daten.
+
+KALENDERANSICHTEN
+  -d, --day       Tagesübersicht
+  -a, --astro     mit astronomischen Daten
+  -z, --zodiac    mit Tierkreiszeichen
+  -m, --month     ein Monat
+  -t, --three     mit Nachbarmonaten
+  -y, --year      ganzes Jahr
+
+  Die Tagesübersicht zeigt Astronomie,
+  wenn LATITUDE, LONGITUDE und das
+  Datum es erlauben. Andernfalls zeigt
+  sie das Tierkreiszeichen. Mit -a
+  erscheinen fehlende Daten als N/A.
+  Koordinaten in Dezimalgrad; Norden
+  und Osten positiv, Süden und Westen
+  negativ. Zeiten in der gewählten Zone.
+  Ohne Datum erscheint der heutige Tag.
+
+MONATSBEREICH
+  --months N
+      N Monate ab dem angegebenen Monat
+      einschließlich (1–24).
+  --months-before N, --months-after N
+      N Monate davor oder danach
+      (0–24). Der Startmonat zählt
+      mit. Beide Angaben sind
+      kombinierbar, getrennt von --months.
+
+KALENDERGITTER
+  Für Monat, Zeitraum und Jahr.
+  Beispiel: CAL -m --vertical.
+  --vertical       Wochentage als Zeilen
+  --week-numbers   ISO-Kalenderwochen
+      Maßgeblich ist der jeweilige Montag.
+  --day-of-year    Tag des Jahres je Feld
+  --week-start mon|sun
+      Auch monday, sunday, 1=mon, 0/7=sun.

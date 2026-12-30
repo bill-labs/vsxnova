@@ -1,0 +1,68 @@
+[
+  {
+    "sha256": "3cfe44646b69a622656b96305f1b975f48ca018839f7946895f7a1352d9720aa",
+    "mapper": "fmpac",
+    "title": "Panasonic FM-PAC v1.3",
+    "evidence": "Native 64 KiB SW-M004 dump has PAC2OPLL at 4018 and reads and writes the ROM bank latch at 7FF7."
+  },
+  {
+    "sha256": "d8442d2c08958f0bc9be7d2078e3cf07224e1ec3493ddce3215ed8df2bd37b1f",
+    "mapper": "ascii8",
+    "title": "1942",
+    "evidence": "zdis BIOS INIT 4013: writes 6000,6800,7000,7800; four 8 KiB windows."
+  },
+  {
+    "sha256": "42a0470e9ff22881039e4fdfdbed3b3348c07fb3a7a21591cca49a93d85d977e",
+    "mapper": "ascii16",
+    "title": "Aleste",
+    "evidence": "zdis INIT 4031 calls 4AFD: selects 16 KiB at 8000 via 7000, then calls 8006 in file bank 1."
+  },
+  {
+    "sha256": "3210f8a0f2309dd4b9a89fc2b24d0f178ce4393a0a1f2854fbce545c361261bc",
+    "mapper": "konami",
+    "title": "Gradius",
+    "evidence": "zdis INIT 4071 initializes 6000/8000/A000 to 1/2/3 and retains fixed 4000 code."
+  },
+  {
+    "sha256": "227113f94d9900cb48d2f9e88627224dd8cc3d9504614a01e94cf6b23ba508dc",
+    "mapper": "konami-scc",
+    "title": "Gradius 2",
+    "evidence": "zdis INIT 4090 writes 5000/7000/9000/B000; physical bank 4 routine 71D3 selects 3F at 9000, writes 9880 controls, restores bank 2; native SCC audio replay."
+  },
+  {
+    "sha256": "edbbba820ac67d6a55b9dc5da9309e45979936d5620c07d09793efaf077e86b9",
+    "mapper": "konami-scc",
+    "title": "Salamander",
+    "evidence": "zdis INIT 40DA writes 5000/7000/9000/B000; physical bank 4 routine 7346 selects 3F at 9000, writes SCC controls, restores bank 5; native SCC audio replay."
+  },
+  {
+    "sha256": "4ed1d1273b60d03e7508bab5727dffb59b0b932ab08b114549afc129817ad93c",
+    "mapper": "ascii16-sram2",
+    "title": "Hydlide II - Shine of Darkness",
+    "evidence": "zdis INIT 454D calls 442E: selects SRAM 10h at 7000, tests/restores 8000-83FF with 55/AA; 4143 selects 10h through 4325 for native save/load."
+  },
+  {
+    "sha256": "994b95224d6de4efa6a187412fae092130e86a54b39dc96c9757ea0baf4164bb",
+    "mapper": "ascii8-sram8",
+    "title": "Dragon Slayer II - Xanadu",
+    "evidence": "Portar v1.7 p34; zdis INIT 4010 calls 4165 (ASCII8 latches) and 49BE (20h at 7800; writable A000-BF00 pattern probe and signature); 4737 copies native state to SRAM."
+  },
+  {
+    "sha256": "73343c569af0b56d96e692edee100b0744f44dadc0d283666f744e4a96fd989a",
+    "mapper": "ascii8-sram8-bit7",
+    "title": "Royal Blood - Gemfire",
+    "evidence": "Portar v1.7 p34 selector 80h; zdis INIT copies 4200-45FF to DE00-E1FF; E023 tests/restores all 8192 bytes at 8000; resident EC04 selects SRAM at 4000 and EC20 copies write blocks. Native Save/Load in slots 1/4 verifies lower-window writes and 8 KiB geometry."
+  },
+  {
+    "sha256": "6e701658f0ba494529127243a5b0741a1b5281a6eabda4b3d5a8975368eafdbe",
+    "mapper": "ascii8-sram8-bit7-upper",
+    "title": "Wizardry - Proving Grounds of the Mad Overlord",
+    "evidence": "INIT selects SRAM with 80h. The CART-02 guest witness distinguishes the read-only lower window from Royal Blood. Native save and restored character data verify the upper write window."
+  },
+  {
+    "sha256": "e013db9efce513e993dc8fb77ca08aa486c1284e1db36c388c01f8426d736461",
+    "mapper": "konami-scc-mirrored",
+    "title": "Gekitotsu Pennant Race 2",
+    "evidence": "CART-01 and published board measurements confirm page 2 mirrored in page 0 and page 1 mirrored in page 3."
+  }
+]

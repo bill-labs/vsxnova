@@ -1,0 +1,21 @@
+configure_mt32emu() {
+    local target_os="$1"
+    local prefix="$PWD/.cache/mt32emu" origin
+
+    if [[ -f "$prefix/lib/pkgconfig/mt32emu.pc" ]] &&
+        PKG_CONFIG_PATH="$prefix/lib/pkgconfig" pkg-config --exists 'mt32emu >= 2.7'; then
+        :
+    elif pkg-config --exists 'mt32emu >= 2.7'; then
+        return 0
+    elif ! prefix=$(scripts/fetch-mt32emu "$PWD/.cache" "$target_os" "$(go env GOARCH)"); then
+        return 1
+    fi
+
+    export PKG_CONFIG_PATH="$prefix/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+    case "$target_os" in
+        linux) origin='$ORIGIN' ;;
+        darwin) origin='@loader_path' ;;
+        *) return 0 ;;
+    esac
+    export CGO_LDFLAGS="$(go env CGO_LDFLAGS) -Wl,-rpath,$origin/${prefix##*/}/lib"
+}

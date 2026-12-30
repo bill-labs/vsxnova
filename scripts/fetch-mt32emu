@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cache_dir="$1"
+target_os="$2"
+target_arch="$3"
+version=2.8.6
+# Published bottle digests from https://formulae.brew.sh/api/formula/mt32emu.json.
+case "$target_os/$target_arch" in
+    linux/amd64) digest=91ba1d484e04c625a402024d97eaa639fd3b462dd9912f0873a78603e158aa6c ;;
+    linux/arm64) digest=6cf529d43744cfbf17e10811eb66bd15602bb79e9e3f84b6b11b42944d65d3e6 ;;
+    *)
+        printf 'Install libmt32emu development files (2.7 or later) for %s/%s.\n' "$target_os" "$target_arch" >&2
+        exit 1
+        ;;
+esac
+
+prefix="$cache_dir/mt32emu-$version-$target_os-$target_arch"
+if [[ ! -f "$prefix/lib/pkgconfig/mt32emu.pc" ]]; then
+    stage=$(mktemp -d "$cache_dir/.mt32emu.XXXXXXXX")
+    trap 'rm -rf -- "$stage"' EXIT
+
+    printf 'Downloading libmt32emu %s for %s/%s.\n' "$version" "$target_os" "$target_arch" >&2
+    # GHCR accepts this anonymous token for public Homebrew packages.
+    curl --fail --silent --show-error --location --retry 2 --connect-timeout 15 \
+        --header 'Authorization: Bearer QQ==' --output "$stage/bottle.tar.gz" \
+        "https://ghcr.io/v2/homebrew/core/mt32emu/blobs/sha256:$digest"
+    if ! printf '%s  %s\n' "$digest" "$stage/bottle.tar.gz" | sha256sum --check --status; then
+        printf 'SHA-256 verification failed for libmt32emu %s (%s/%s).\n' "$version" "$target_os" "$target_arch" >&2
+        exit 1
+    fi
+    tar -xzf "$stage/bottle.tar.gz" -C "$stage"
+
+    unpacked="$stage/mt32emu/$version"
+    sed -i 's|^prefix=.*$|prefix=${pcfiledir}/../..|' "$unpacked/lib/pkgconfig/mt32emu.pc"
+    mv -nT "$unpacked" "$prefix" || [[ -f "$prefix/lib/pkgconfig/mt32emu.pc" ]]
+fi
+
+if [[ ! -f "$prefix/lib/pkgconfig/mt32emu.pc" || ! -r "$prefix/lib/libmt32emu.so" ]]; then
+    printf 'Incomplete libmt32emu installation at %s.\n' "$prefix" >&2
+    exit 1
+fi
+printf '%s\n' "$prefix"

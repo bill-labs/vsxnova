@@ -1,0 +1,48 @@
+UHR UND ZEITZONE
+  -rtc, --rtc      MSX-Uhr verwenden
+      Vorgabe: Uhr des Hosts.
+  --tz ZONE, --zone ZONE, --timezone ZONE
+      IANA-Name, UTC/GMT/Z, universal
+      oder Versatz (+03, +0330, +03:30).
+      local und system verwenden die
+      MSX-Zeitzone. Das ist die Vorgabe.
+  -u, --utc, --universal
+      UTC verwenden, auch mit --tz.
+
+DATEN UND VERSÄTZE
+  Datum: Y, Y-M, Y-M-D, M.Y, D.M.Y.
+  g:, j:, r:  Kalender dieses Datums
+  bc:, ad:    Ära (Vorgabe: ad:)
+  easter:Y    Ostern im Jahr Y
+  day:1       1. Januar des Jahres 1
+  Beispiel: j:bc:0753-04-21
+      Auch lange Namen sind möglich,
+      etwa julian:2026-01-01. Kalender
+      und Ära können die Plätze tauschen.
+  Versatz: +10d, -3w, +1y2m10d, 100d.
+      d Tage, w Wochen, m Monate, y Jahre.
+      Das Vorzeichen gilt für alles.
+      Einheiten sind wiederholbar und
+      frei sortierbar. Ohne Datum gilt
+      heute. Teildaten beginnen am
+      ersten Tag des Monats oder Jahres.
+
+KALENDER UND TRADITIONEN
+  --in CALENDAR     Eingabekalender
+  --as CALENDAR     Ausgabekalender
+      g/gregorian, j/julian,
+      r/revised/revised-julian
+      Eingabe standardmäßig gregorianisch.
+      Die Ausgabe folgt der Eingabe.
+      Datumspräfixe haben Vorrang vor --in.
+  --tradition NAME  Feiertage und Ostern
+      western/west, orthodox/eastern/east,
+      orthodox-revised/orthodox-new/
+      eastern-new/new-calendar,
+      both/all, none
+      Revised verschiebt feste orthodoxe
+      Feiertage bei gleicher Osterregel.
+      Bei both oder none eine Tradition
+      für easter: wählen.
+
+  -h, --help        diese Hilfe anzeigen

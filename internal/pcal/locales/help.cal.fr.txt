@@ -1,0 +1,49 @@
+CAL - calendrier et calcul de dates
+
+CAL                 aujourd’hui
+CAL -m              mois courant
+CAL 2026            année 2026 complète
+CAL 2026-11         novembre 2026
+CAL 2026-11-05      fiche du jour
+CAL +10d            dans dix jours
+CAL -m 2026-11-05   mois de la date
+CAL 2026-11-05 2027-01-01
+  Écart entre les deux dates.
+
+VUES DU CALENDRIER
+  -d, --day       fiche du jour
+  -a, --astro     avec données astrales
+  -z, --zodiac    avec signe du zodiaque
+  -m, --month     un mois
+  -t, --three     avec les mois voisins
+  -y, --year      année complète
+
+  La fiche du jour affiche les données
+  astronomiques si LATITUDE, LONGITUDE
+  et la date le permettent. Sinon elle
+  affiche le zodiaque. Avec -a, N/A
+  signale une valeur manquante.
+  Coordonnées en degrés décimaux, nord
+  et est positifs, sud et ouest négatifs.
+  Les heures suivent le fuseau choisi.
+  Sans date, la fiche utilise aujourd’hui.
+
+PÉRIODE EN MOIS
+  --months N
+      N mois à partir du mois indiqué,
+      celui-ci compris (1–24).
+  --months-before N, --months-after N
+      N mois avant ou après (0–24).
+      Le mois indiqué est compris. Ces
+      deux options se combinent entre
+      elles. Utiliser --months séparément.
+
+GRILLE
+  Pour un mois, une période ou une année.
+  Exemple : CAL -m --vertical.
+  --vertical       jours placés en lignes
+  --week-numbers   numéros ISO de semaine
+      À partir du lundi de chaque ligne.
+  --day-of-year    rang annuel par case
+  --week-start mon|sun
+      Aussi monday, sunday, 1=mon, 0/7=sun.

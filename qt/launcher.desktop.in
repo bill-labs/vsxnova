@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=VSXNova
+Exec="@VSXNOVA_OUTPUT@/vsxnova-qt"
+Terminal=false
+Categories=Game;Emulator;

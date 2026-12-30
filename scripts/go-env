@@ -1,0 +1,8 @@
+export TMPDIR="$PWD/.cache/tmp" GOTMPDIR="$PWD/.cache/tmp"
+export TMP="$TMPDIR" TEMP="$TMPDIR"
+export GOCACHE="${GOCACHE:-$PWD/.cache/go-build}"
+export GOMODCACHE="${GOMODCACHE:-$PWD/.cache/go-mod}"
+mkdir -p "$TMPDIR" "$GOCACHE" "$GOMODCACHE"
+if [[ ! -f "$TMPDIR/go.mod" ]]; then
+    printf 'module vsxnova.local/tmp\n' >"$TMPDIR/go.mod"
+fi

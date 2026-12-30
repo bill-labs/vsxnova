@@ -1,0 +1,132 @@
+{
+  "encoding": "MSX International Western",
+  "codepage": 65539,
+  "provenance": "Project-authored six-by-eight extensions to the supplied public-domain Astra face; explicit bitmap rows",
+  "glyphs": [
+    {
+      "code": "E0",
+      "character": "À",
+      "rows": "40207088f8888800"
+    },
+    {
+      "code": "E2",
+      "character": "Á",
+      "rows": "10207088f8888800"
+    },
+    {
+      "code": "E3",
+      "character": "Â",
+      "rows": "20507088f8888800"
+    },
+    {
+      "code": "E4",
+      "character": "È",
+      "rows": "4020f880f080f800"
+    },
+    {
+      "code": "E5",
+      "character": "Ê",
+      "rows": "2050f880f080f800"
+    },
+    {
+      "code": "E6",
+      "character": "Ë",
+      "rows": "5000f880f080f800"
+    },
+    {
+      "code": "E7",
+      "character": "Ì",
+      "rows": "4020702020207000"
+    },
+    {
+      "code": "E8",
+      "character": "Í",
+      "rows": "1020702020207000"
+    },
+    {
+      "code": "E9",
+      "character": "Î",
+      "rows": "2050702020207000"
+    },
+    {
+      "code": "EA",
+      "character": "Ï",
+      "rows": "5000702020207000"
+    },
+    {
+      "code": "EB",
+      "character": "Ò",
+      "rows": "4020708888887000"
+    },
+    {
+      "code": "EC",
+      "character": "Ó",
+      "rows": "1020708888887000"
+    },
+    {
+      "code": "ED",
+      "character": "Ô",
+      "rows": "2050708888887000"
+    },
+    {
+      "code": "EE",
+      "character": "Ù",
+      "rows": "4020888888887000"
+    },
+    {
+      "code": "EF",
+      "character": "Ú",
+      "rows": "1020888888887000"
+    },
+    {
+      "code": "F0",
+      "character": "Û",
+      "rows": "2050888888887000"
+    },
+    {
+      "code": "F1",
+      "character": "Ý",
+      "rows": "1020888820202000"
+    },
+    {
+      "code": "F2",
+      "character": "ý",
+      "rows": "1020888888780870"
+    },
+    {
+      "code": "F3",
+      "character": "Ÿ",
+      "rows": "5000888820202000"
+    },
+    {
+      "code": "F4",
+      "character": "Œ",
+      "rows": "78a0a0b0a0a07800"
+    },
+    {
+      "code": "F5",
+      "character": "œ",
+      "rows": "000070a8b8a07800"
+    },
+    {
+      "code": "F7",
+      "character": "ẞ",
+      "rows": "708890b08888b000"
+    },
+    {
+      "code": "F9",
+      "character": "€",
+      "rows": "3844f040f0443800"
+    },
+    {
+      "code": "FB",
+      "character": "´",
+      "rows": "1020000000000000"
+    },
+    {
+      "code": "FC",
+      "character": "¨",
+      "rows": "5000000000000000"
+    }
+  ]
+}

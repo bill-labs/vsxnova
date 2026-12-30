@@ -1,0 +1,40 @@
+CAL - calendario e calcoli sulle date
+
+CAL [opzioni] [DATA [DATA|SPOSTAMENTO]]
+
+CAL                 scheda di oggi
+CAL 2026            anno intero
+CAL 2026-11         un mese
+CAL 2026-11-06      scheda del giorno
+CAL -m              mese corrente
+CAL +10d            tra 10 giorni
+CAL --month 2026-11-06
+                    mese della data
+CAL 2026-11-06 2027-01-01
+                    intervallo tra date
+
+VISTE DEL CALENDARIO
+  -d, --day       scheda del giorno
+  -a, --astro     scheda astronomica
+  -z, --zodiac    scheda con zodiaco
+      La scheda mostra i dati
+      astronomici se disponibili. Con
+      -a, N/A dove mancano. Impostare
+      LATITUDE e LONGITUDE in gradi
+      decimali, nord ed est positivi.
+      Orari nel fuso selezionato.
+  Indica la data completa, oppure omettila per oggi.
+  -m, --month        un mese
+  -t, --three        mese e mesi adiacenti
+  -y, --year         anno intero
+  --months-before N  aggiungi N prima
+  --months-after N   aggiungi N dopo
+      Combinabili (da 0 a 24 ciascuno).
+      Include il mese di riferimento. Usa separatamente da --months.
+  --months N         N dal mese indicato
+      (da 1 a 24).
+  --vertical         giorni su righe
+  --week-numbers     numeri di settimana ISO
+  --day-of-year      numeri dal 1 gennaio
+  --week-start mon|sun
+      Anche monday, sunday, 1=lun, 0/7=dom.

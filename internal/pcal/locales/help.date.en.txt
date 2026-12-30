@@ -1,0 +1,59 @@
+DATE - display and format dates and times
+
+DATE [options] [DATE [SHIFT]]
+DATE [options] [DATE|SHIFT] +FORMAT
+
+DATE                date and time
+DATE -rtc           MSX date and time
+DATE -Iseconds      ISO date and time
+DATE -d 2026-11-05 +%A
+  Weekday of the given date.
+DATE --syncrtc
+  Set the MSX clock from the host and
+  print the result. Run on its own.
+  Also -syncrtc, --rtcsync, -rtcsync.
+
+INPUT DATE AND TIME
+  -d DATE, --date DATE
+      Supply a date explicitly, or pass
+      it directly as an argument.
+  2026-11-05T12:34:56+03:00
+      After T, give hh, hh:mm or
+      hh:mm:ss[.fraction]. You can use
+      a space instead of T if quoted.
+      Accepts 24:00 and valid leap seconds.
+  @SECONDS, unix:SECONDS
+      Signed Unix seconds since 1970.
+  A shift keeps the time of day in
+  the chosen zone. Use CAL for spans.
+
+OUTPUT FORMAT
+  -I[PRECISION], --iso-8601[=PRECISION]
+      Also --iso8601. Default: date.
+      date, hours/hour/h, minutes/minute/m,
+      seconds/second/s, ns.
+  --rfc-3339 PRECISION, --rfc3339 PRECISION
+      date, seconds/second/s, ns.
+  -R, --rfc-email, --rfc-2822, --rfc-5322
+      Date for a mail header.
+  +FORMAT         custom timestamp
+      E.g. DATE +"%F %T". In VSX, a
+      run like %FT% is a DOS variable.
+      Use -Iseconds for that ISO form.
+      Double % within .BAT files.
+  Choose one format. Weekday and month
+  names in timestamps are English.
+  ns prints 9 digits at 100 ns precision.
+
+FORMAT DIRECTIVES
+  Date   %Y %y %C %m %d %e %F %D %x
+  Names  %a %A %b %h %B
+  Time   %H %I %k %l %M %S %p %P %f
+         %r %R %T %X %.f %.1f to %.12f
+  Weeks  %j %u %w %G %g %U %V %W
+  Other  %z %:z %Z %s %c %+ %n %t %%
+         %~y %~Y %~Z %~C %~c
+  %s is Unix seconds, %~Y the year and
+  era, %~C the calendar, %~Z the scale.
+  %f prints 9 digits. %.f prints a point
+  and 6 digits.

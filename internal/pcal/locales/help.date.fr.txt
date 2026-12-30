@@ -1,0 +1,59 @@
+DATE - afficher et formater une date
+
+DATE [options] [DATE [SHIFT]]
+DATE [options] [DATE|SHIFT] +FORMAT
+
+DATE                date et heure
+DATE -rtc           date et heure MSX
+DATE -Iseconds      date et heure ISO
+DATE -d 2026-11-05 +%A
+  Jour de la semaine de la date indiquée.
+DATE --syncrtc
+  Régler l’horloge MSX d’après celle de
+  l’hôte et afficher le résultat. À utiliser seul.
+  Aussi -syncrtc, --rtcsync, -rtcsync.
+
+DATE ET HEURE EN ENTRÉE
+  -d DATE, --date DATE
+      Fournir la date ou la passer
+      directement en argument.
+  2026-11-05T12:34:56+03:00
+      Après T : hh, hh:mm ou
+      hh:mm:ss[.fraction]. Entre guillemets,
+      un espace peut remplacer T. 24:00
+      et les secondes intercalaires sont acceptées.
+  @SECONDS, unix:SECONDS
+      Secondes Unix signées depuis 1970.
+  Un décalage conserve l’heure locale.
+  Utiliser CAL pour calculer une période.
+
+FORMAT DE SORTIE
+  -I[PRECISION], --iso-8601[=PRECISION]
+      Aussi --iso8601. Défaut : date.
+      date, hours/hour/h, minutes/minute/m,
+      seconds/second/s, ns.
+  --rfc-3339 PRECISION, --rfc3339 PRECISION
+      date, seconds/second/s, ns.
+  -R, --rfc-email, --rfc-2822, --rfc-5322
+      Date pour un en-tête de courriel.
+  +FORMAT         format personnalisé
+      Ex. DATE +"%F %T". Dans VSX,
+      %FT% est une variable DOS. Pour
+      ce format ISO, utiliser -Iseconds.
+      Doubler % dans les fichiers .BAT.
+  Choisir un seul format. Les jours et
+  mois sont en anglais dans les formats.
+  ns affiche neuf chiffres.
+
+DIRECTIVES DE FORMAT
+  Date   %Y %y %C %m %d %e %F %D %x
+  Noms   %a %A %b %h %B
+  Heure  %H %I %k %l %M %S %p %P %f
+         %r %R %T %X %.f %.1f à %.12f
+  Semaines %j %u %w %G %g %U %V %W
+  Autres %z %:z %Z %s %c %+ %n %t %%
+         %~y %~Y %~Z %~C %~c
+  %s est le temps Unix en secondes,
+  %~Y l’année et l’ère, %~C le calendrier,
+  %~Z l’échelle. %f affiche neuf chiffres.
+  %.f affiche un point et six chiffres.

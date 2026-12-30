@@ -1,0 +1,65 @@
+{
+  "models": {
+    "msx1": {
+      "rom": "cbios_main_msx1.rom",
+      "keyboard": 6314,
+      "musicInit": 5875,
+      "musicStart": 4403,
+      "musicIRQ": 6323,
+      "musicWait": 7316,
+      "calsltReturn": 7077,
+      "ramInitReturn": 4162,
+      "basic": {
+        "8": 4333,
+        "40": 4352,
+        "18022": 4338
+      },
+      "languageInit": 3591,
+      "translate": 6584,
+      "translateTable": 14943,
+      "toggle": 6607,
+      "specialPublish": 6743,
+      "specialReturn": 6748,
+      "specialTarget": 6750,
+      "waitEntry": 4439
+    },
+    "msx2": {
+      "rom": "cbios_main_msx2.rom",
+      "keyboard": 6494,
+      "musicInit": 6055,
+      "musicStart": 4568,
+      "musicIRQ": 6503,
+      "musicWait": 7532,
+      "calsltReturn": 7293,
+      "ramInitReturn": 4246,
+      "basic": {},
+      "languageInit": 3651,
+      "translate": 6764,
+      "translateTable": 14947,
+      "toggle": 6787,
+      "specialPublish": 6923,
+      "specialReturn": 6928,
+      "specialTarget": 6930,
+      "waitEntry": 4604
+    },
+    "msx2plus": {
+      "rom": "cbios_main_msx2+.rom",
+      "keyboard": 6494,
+      "musicInit": 6055,
+      "musicStart": 4568,
+      "musicIRQ": 6503,
+      "musicWait": 7569,
+      "calsltReturn": 7330,
+      "ramInitReturn": 4246,
+      "basic": {},
+      "languageInit": 3651,
+      "translate": 6764,
+      "translateTable": 14947,
+      "toggle": 6803,
+      "specialPublish": 6952,
+      "specialReturn": 6957,
+      "specialTarget": 6959,
+      "waitEntry": 4604
+    }
+  }
+}

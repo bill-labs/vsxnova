@@ -1,0 +1,58 @@
+DATE - visualizza la data e l'ora
+
+DATE [opzioni] [DATA [SPOSTAMENTO]]
+
+DATE                data e ora correnti
+DATE -rtc           data e ora di MSX
+DATE -Iseconds      data e ora in ISO
+DATE -d 2026-11-06 +%A
+
+  -d DATA, --date DATA
+
+DATA E ORA
+  Ora: dopo T, hh, hh:mm oppure
+      hh:mm:ss[.frazione]. Puoi aggiungere
+      Z o uno scarto, per esempio +03:00.
+      Tra virgolette puoi usare uno
+      spazio al posto della T.
+      I formati di data e ora accettano
+      24:00 e secondi intercalari validi.
+  @SECONDI, unix:SECONDI
+      Secondi Unix con segno dal 1970.
+
+  Per la differenza tra date usa CAL.
+
+  -syncrtc, --syncrtc
+      Allinea l'RTC all'ora dell'host e
+      leggilo.
+      Usalo da solo. Anche -rtcsync, --rtcsync.
+
+FORMATO DI DATA E ORA
+  -I[PRECISIONE], --iso-8601[=PRECISIONE]
+      Anche --iso8601. Di norma date.
+      date, hours/hour/h, minutes/minute/m,
+      seconds/second/s, ns.
+  --rfc-3339 PRECISIONE
+      Anche --rfc3339. Valori: date,
+      seconds/second/s, ns.
+  -R, --rfc-email, --rfc-2822, --rfc-5322
+      Formato per intestazioni di posta.
+  +FORMATO        formato personalizzato
+      Es. DATE +"%F %T". In VSX, %FT%
+      indica una variabile DOS. Per
+      quel formato ISO usa -Iseconds.
+      Raddoppia % nei file .BAT.
+  Un formato accetta una data con uno
+  spostamento facoltativo. I nomi sono
+  in inglese.
+
+DIRETTIVE DEL FORMATO
+  Data   %Y %y %C %m %d %e %F %D %x
+  Nomi   %a %A %b %h %B
+  Ora    %H %I %k %l %M %S %p %P %f
+         %r %R %T %X %.f da %.1f a %.12f
+  Numero %j %u %w %G %g %U %V %W
+  Altro  %z %:z %Z %s %c %+ %n %t %%
+         %~y %~Y %~Z %~C %~c
+
+  ns mostra 9 cifre con precisione di 100 ns.

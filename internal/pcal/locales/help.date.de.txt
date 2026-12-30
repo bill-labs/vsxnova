@@ -1,0 +1,57 @@
+DATE - Datum und Uhrzeit anzeigen
+
+DATE [options] [DATE [SHIFT]]
+DATE [options] [DATE|SHIFT] +FORMAT
+
+DATE                Datum und Uhrzeit
+DATE -rtc           Datum und Zeit des MSX
+DATE -Iseconds      ISO-Datum und -Uhrzeit
+DATE -d 2026-11-05 +%A
+  Wochentag des angegebenen Datums.
+DATE --syncrtc
+  Die MSX-Uhr vom Host übernehmen und
+  das Ergebnis anzeigen. Allein aufrufen.
+  Auch -syncrtc, --rtcsync, -rtcsync.
+
+EINGABE
+  -d DATE, --date DATE
+      Datum explizit oder direkt angeben.
+  2026-11-05T12:34:56+03:00
+      Nach T: hh, hh:mm oder
+      hh:mm:ss[.fraction]. In Anführungs-
+      zeichen darf T ein Leerzeichen sein.
+      24:00 und Schaltsekunden sind gültig.
+  @SECONDS, unix:SECONDS
+      Unix-Sekunden seit 1970, mit Vorzeichen.
+  Ein Datumsversatz erhält die Uhrzeit im
+  gewählten Zeitbereich. Für Spannen: CAL.
+
+AUSGABE
+  -I[PRECISION], --iso-8601[=PRECISION]
+      Auch --iso8601. Vorgabe: date.
+      date, hours/hour/h, minutes/minute/m,
+      seconds/second/s, ns.
+  --rfc-3339 PRECISION, --rfc3339 PRECISION
+      date, seconds/second/s, ns.
+  -R, --rfc-email, --rfc-2822, --rfc-5322
+      Datum für einen E-Mail-Kopf.
+  +FORMAT         eigenes Format
+      Z. B. DATE +"%F %T". In VSX ist
+      %FT% eine DOS-Variable. Für ISO
+      -Iseconds verwenden. In .BAT % verdoppeln.
+  Genau ein Format wählen. Wochentags-
+  und Monatsnamen im Zeitstempel sind
+  englisch. ns gibt neun Stellen aus.
+
+FORMATZEICHEN
+  Datum  %Y %y %C %m %d %e %F %D %x
+  Namen  %a %A %b %h %B
+  Zeit   %H %I %k %l %M %S %p %P %f
+         %r %R %T %X %.f %.1f bis %.12f
+  Wochen %j %u %w %G %g %U %V %W
+  Andere %z %:z %Z %s %c %+ %n %t %%
+         %~y %~Y %~Z %~C %~c
+  %s sind Unix-Sekunden, %~Y Jahr und
+  Ära, %~C Kalender, %~Z Zeitskala.
+  %f gibt neun Stellen aus, %.f einen
+  Punkt und sechs Stellen.

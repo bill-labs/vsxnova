@@ -1,0 +1,22 @@
+if [[ $# != 0 ]]; then
+    printf 'Usage: %s\n' "$0" >&2
+    exit 2
+fi
+
+source scripts/go-env
+
+target_os=$(go env GOOS)
+
+if ! command -v pkg-config >/dev/null; then
+    printf '%s\n' 'Install pkg-config before building VSXNova.' >&2
+    exit 1
+fi
+for package in 'sdl3 >= 3.2' glib-2.0 fluidsynth; do
+    if ! pkg-config --exists "$package"; then
+        printf 'Install the development files for %s before building VSXNova.\n' "$package" >&2
+        exit 1
+    fi
+done
+
+source scripts/mt32emu-env
+configure_mt32emu "$target_os"

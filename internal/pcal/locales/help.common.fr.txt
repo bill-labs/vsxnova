@@ -1,0 +1,49 @@
+HORLOGE ET FUSEAU
+  -rtc, --rtc      lire l’horloge du MSX
+      Défaut : horloge de l’hôte.
+  --tz ZONE, --zone ZONE, --timezone ZONE
+      Nom IANA, UTC/GMT/Z, universal
+      ou décalage (+03, +0330, +03:30).
+      local et system utilisent le
+      fuseau du MSX. C’est le défaut.
+  -u, --utc, --universal
+      Utiliser UTC, même avec --tz.
+
+DATES ET DÉCALAGES
+  Date : Y, Y-M, Y-M-D, M.Y, D.M.Y.
+  g:, j:, r:  calendrier de la date
+  bc:, ad:    ère (ad: par défaut)
+  easter:Y    Pâques de l’année Y
+  day:1       1er janvier de l’an 1
+  Exemple : j:bc:0753-04-21
+      Les noms longs sont acceptés :
+      julian:2026-01-01. Les préfixes
+      de calendrier et d’ère sont permutables.
+  Décalage : +10d, -3w, +1y2m10d, 100d.
+      d jours, w semaines, m mois, y ans.
+      Le signe s’applique à l’ensemble.
+      Les unités peuvent être répétées
+      et placées dans un ordre quelconque.
+      À partir de la date ou d’aujourd’hui.
+      Une date partielle commence le
+      premier jour du mois ou de l’année.
+
+CALENDRIERS ET TRADITIONS
+  --in CALENDAR     calendrier d’entrée
+  --as CALENDAR     calendrier de sortie
+      g/gregorian, j/julian,
+      r/revised/revised-julian
+      Entrée grégorienne par défaut.
+      La sortie suit le calendrier d’entrée.
+      Le préfixe de date prime sur --in.
+  --tradition NAME  fêtes et Pâques
+      western/west, orthodox/eastern/east,
+      orthodox-revised/orthodox-new/
+      eastern-new/new-calendar,
+      both/all, none
+      Revised déplace les fêtes orthodoxes
+      fixes et conserve la règle pascale.
+      Avec both ou none, choisir une
+      seule tradition pour easter:.
+
+  -h, --help        afficher cette aide

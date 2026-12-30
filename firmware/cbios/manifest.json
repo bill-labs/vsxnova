@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "project": "C-BIOS for VSXNova",
+  "license": "BSD-2-Clause",
+  "upstream_repository": "https://github.com/cbios/cbios",
+  "upstream_commit": "b5ad9cb3be8839e0b2369f39e4a3f74078d09f67",
+  "assembler": {
+    "name": "SjASMPlus",
+    "version": "1.24.0",
+    "repository": "https://github.com/z00m128/sjasmplus",
+    "commit": "d379eeac9ad3857fb48fd3a3929175d0a56038ce"
+  },
+  "source_sha256": "9525f8e14f14c0693d6c848d18b18e621a74beba116f926faf58cc37096360eb",
+  "baseline_roms": [
+    {
+      "file": "cbios_main_msx2+.rom",
+      "size": 32768,
+      "sha256": "f65adce74b52836f1e2a54d2f7e269859baa688b61c18bafbcf7496adfb440e3"
+    },
+    {
+      "file": "cbios_sub.rom",
+      "size": 16384,
+      "sha256": "95db258195d1dea673b3826a8ef3d4b747f87f93587ae66e137acd2e39c3c0f1"
+    }
+  ],
+  "roms": [
+    {
+      "file": "cbios_main_msx1.rom",
+      "size": 32768,
+      "sha256": "4231781bc6996b5ddf244449c56571059b627a6fef58d9b386c2e1c82403bb95"
+    },
+    {
+      "file": "cbios_main_msx2.rom",
+      "size": 32768,
+      "sha256": "37107fe34be13807c9b1c9af1d4459c04871ca29e933cbf252deb753f2d64046"
+    },
+    {
+      "file": "cbios_main_msx2+.rom",
+      "size": 32768,
+      "sha256": "17675d099cc772bfd260197344d1d332d2af6742cdc50928242ad9e7383b839a"
+    },
+    {
+      "file": "cbios_sub.rom",
+      "size": 16384,
+      "sha256": "a18cbc26aa5d1bdaf264ef02b0a8a1e974054f06049c24aebea455183fccc04b"
+    },
+    {
+      "file": "cbios_music.rom",
+      "size": 16384,
+      "sha256": "8b4adaea1893d8176f32f64fbb87603663b070ee7c0c3f028d141a37d7ed4bc4"
+    }
+  ],
+  "abi": {
+    "main_gtpad": 6302,
+    "main_cursor_pattern": 5298,
+    "main_font": 7680,
+    "sub_newpad_trap": 430,
+    "bios_code_end": 7574,
+    "font_end": 9728,
+    "bios_data_start": 14592,
+    "bios_data_end": 15191,
+    "numeric_proxy": 58244,
+    "music_init": 6055,
+    "music_start": 4568,
+    "music_irq": 6503,
+    "music_wait": 7569,
+    "keyboard_trap": 6494,
+    "legacy_keyscan": 3297
+  },
+  "basic_services": [
+    {
+      "name": "SYNCHR",
+      "entry": 8,
+      "trap": 4498
+    },
+    {
+      "name": "GETYPR",
+      "entry": 40,
+      "trap": 4517
+    },
+    {
+      "name": "SNERR",
+      "entry": 16469,
+      "trap": 16469
+    },
+    {
+      "name": "OVERR",
+      "entry": 16487,
+      "trap": 16487
+    },
+    {
+      "name": "TMERR",
+      "entry": 16493,
+      "trap": 16493
+    },
+    {
+      "name": "ERROR",
+      "entry": 16495,
+      "trap": 16495
+    },
+    {
+      "name": "NTSTOP",
+      "entry": 16755,
+      "trap": 16755
+    },
+    {
+      "name": "CHRGTR",
+      "entry": 18022,
+      "trap": 4503
+    },
+    {
+      "name": "FRMEVL",
+      "entry": 19556,
+      "trap": 19559
+    },
+    {
+      "name": "GETBYT",
+      "entry": 21020,
+      "trap": 21023
+    },
+    {
+      "name": "FRMQNT",
+      "entry": 21551,
+      "trap": 21554
+    },
+    {
+      "name": "PTRGET",
+      "entry": 24228,
+      "trap": 24236
+    },
+    {
+      "name": "FRESTR",
+      "entry": 26576,
+      "trap": 26579
+    },
+    {
+      "name": "DIRECT",
+      "entry": 27976,
+      "trap": 27976
+    },
+    {
+      "name": "PLAY",
+      "entry": 29669,
+      "trap": 29672
+    }
+  ],
+  "source_commit": "061c9f91b21c408b6bbbb8d6e4e246ac50c4c491",
+  "source_path": "firmware/cbios",
+  "source_config_overrides": {
+    "title": "C-BIOS 0.29 VSXNova "
+  },
+  "models": {
+    "msx1": {
+      "rom": "cbios_main_msx1.rom",
+      "keyboard": 6314,
+      "musicInit": 5875,
+      "musicStart": 4403,
+      "musicIRQ": 6323,
+      "musicWait": 7316,
+      "calsltReturn": 7077,
+      "ramInitReturn": 4162,
+      "basic": {
+        "8": 4333,
+        "40": 4352,
+        "18022": 4338
+      },
+      "languageInit": 3591,
+      "translate": 6584,
+      "translateTable": 14943,
+      "toggle": 6607,
+      "specialPublish": 6743,
+      "specialReturn": 6748,
+      "specialTarget": 6750,
+      "waitEntry": 4439
+    },
+    "msx2": {
+      "rom": "cbios_main_msx2.rom",
+      "keyboard": 6494,
+      "musicInit": 6055,
+      "musicStart": 4568,
+      "musicIRQ": 6503,
+      "musicWait": 7532,
+      "calsltReturn": 7293,
+      "ramInitReturn": 4246,
+      "basic": {},
+      "languageInit": 3651,
+      "translate": 6764,
+      "translateTable": 14947,
+      "toggle": 6787,
+      "specialPublish": 6923,
+      "specialReturn": 6928,
+      "specialTarget": 6930,
+      "waitEntry": 4604
+    },
+    "msx2plus": {
+      "rom": "cbios_main_msx2+.rom",
+      "keyboard": 6494,
+      "musicInit": 6055,
+      "musicStart": 4568,
+      "musicIRQ": 6503,
+      "musicWait": 7569,
+      "calsltReturn": 7330,
+      "ramInitReturn": 4246,
+      "basic": {},
+      "languageInit": 3651,
+      "translate": 6764,
+      "translateTable": 14947,
+      "toggle": 6803,
+      "specialPublish": 6952,
+      "specialReturn": 6957,
+      "specialTarget": 6959,
+      "waitEntry": 4604
+    }
+  },
+  "reproducible_source_commit": "70b839bf09fd8a4ec3b7a71d23954836af8c7e6f",
+  "reproducible_source_repository": "https://github.com/bill-labs/cbios",
+  "historical_build_label_omitted": true,
+  "source_commit_is_historical": true
+}
